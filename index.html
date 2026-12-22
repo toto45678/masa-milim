@@ -121,6 +121,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 .spk{width:76px;height:76px;flex:none;border-radius:50%;background:#fff;color:#168DA3;display:grid;place-items:center;box-shadow:0 6px 0 #0003}
 .spk{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s;cursor:pointer}.spk:active{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 #0003}.spk.on{animation:spkp .8s ease-in-out infinite}@keyframes spkp{50%{box-shadow:0 6px 0 #0003,0 0 0 12px #ffffff66}}.spk svg{pointer-events:none}.spk svg{width:42px;height:42px}.spk.sm{width:56px;height:56px}.spk.sm svg{width:30px;height:30px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,520px)}
+.opts.six{gap:10px}.opts.six .opt{min-height:84px;font-size:clamp(40px,11vw,56px)}
 .opt{background:var(--card);border-radius:26px;min-height:112px;font-size:clamp(46px,13vw,66px);font-weight:600;line-height:1.25;box-shadow:0 7px 0 #0003;display:grid;place-items:center;padding:6px}
 .opt.w{font-size:clamp(28px,8vw,40px);min-height:94px}
 .opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--bad);color:#fff}.opt.pk{outline:5px solid #fff}
@@ -342,14 +343,22 @@ const WORLDS=[
  {n:'עֵמֶק הַדִּינוֹזָאוּרִים',g:['#C9E08A','#7A8B3A']},{n:'מַמְלֶכֶת הָעֲנָנִים',g:['#DCEBFF','#9CC3FF']},{n:'מְעָרַת הַקְּרִיסְטָלִים',g:['#8E7BE0','#2A1E5C']},
  {n:'עִיר הָרוֹבּוֹטִים',g:['#7FD4FF','#2B3D66']},{n:'חַוַּת הַסְּתָו',g:['#FFC98A','#C2662E']},{n:'אֶרֶץ הַצַּעֲצוּעִים',g:['#FFE58A','#FF7A7A']},
  {n:'טִירַת הַדְּרָקוֹן',g:['#B8C4D6','#4A5670']},{n:'הַקֹּטֶב הַצְּפוֹנִי',g:['#BFF5E8','#2C5C8A']},{n:'גַּן הַפְּרָחִים הָעֲנָקִי',g:['#FFD6EC','#7CC46A']},
- {n:'הַסָּפָארִי',g:['#FFE3A0','#C98A3A']},{n:'מַמְלֶכֶת הַקֶּשֶׁת',g:['#FFD1F0','#8FD3FF']}
+ {n:'הַסָּפָארִי',g:['#FFE3A0','#C98A3A']},{n:'מַמְלֶכֶת הַקֶּשֶׁת',g:['#FFD1F0','#8FD3FF']},
+ {n:'כְּפַר הַפִּטְרִיּוֹת'},{n:'יָוָן הָעַתִּיקָה'},{n:'גַּן הַבַּמְבּוּק'},{n:'מִפְעַל הַשּׁוֹקוֹלָד'},{n:'הַמַּעֲרָב הַפָּרוּעַ'},
+ {n:'הָרֵי הַגְּלִידָה'},{n:'יַעַר הַגַּחְלִילִיּוֹת'},{n:'חוֹף הַיָּם'},{n:'פְיוֹרְדֵי הַוִּיקִינְגִים'},{n:'סְפִינוֹת הַשָּׁמַיִם'},
+ {n:'אֶרֶץ הַמּוּזִיקָה'},{n:'אִי הַסְּפּוֹרְט'},{n:'מַמְלֶכֶת הַנְּמָלִים'},{n:'בִּצַּת הַצְּפַרְדְּעִים'},{n:'תַּחֲנַת הֶחָלָל'},
+ {n:'עוֹלַם הַסְּפָרִים'},{n:'עִיר הַפָּנָסִים'},{n:'פַּארְק הַמַּיִם'},{n:'אֶרֶץ הַחֲלוֹמוֹת'},{n:'אַרְמוֹן הַזָּהָב'}
 ];
-const BOSSES=['טְרוֹל הַיַּעַר','מֶלֶךְ הָעַקְרַבִּים','הַיֶּטִי','דְּרָקוֹן הַלָּבָה','מִפְלֶצֶת הַגּוּמִי','רוֹבּוֹט הֶחָלָל'];
-const MAPS=20;
-const PETS=[{id:'shoko',img:'pet-shoko',n:'שׁוֹקוֹ'},{id:'p0',img:'pet-0',n:'מִיצִי'},{id:'p1',img:'pet-1',n:'שׁוּעָלִי'},{id:'p2',img:'pet-2',n:'פַּנְדִּי'},{id:'p3',img:'pet-3',n:'דְּרָקִי'},{id:'p4',img:'pet-4',n:'יַנְשׁוּפִי'},{id:'p5',img:'pet-5',n:'קֶשֶׁת'}];
+const BOSSES=['טְרוֹל הַיַּעַר','מֶלֶךְ הָעַקְרַבִּים','הַיֶּטִי','דְּרָקוֹן הַלָּבָה','מִפְלֶצֶת הַגּוּמִי','רוֹבּוֹט הֶחָלָל',
+ 'מֶלֶךְ הַתְּמָנוּנִים','גּוֹלֶם הָאֶבֶן','קַפְּטֶן סַרְטָן','רֶקְס הַשּׁוֹאֵג','עֲנַן הַסּוּפָה','עֲנַק הַקְּרִיסְטָל','מֶגָה־בּוֹט',
+ 'הַדַּחְלִיל','קֻפְסַת הַהַפְתָּעוֹת','הָאַבִּיר הַשָּׁחֹר','מֶלֶךְ הַוָּלְרוּסִים','מַלְכַּת הַדְּבוֹרִים','הַקַּרְנַף הַכּוֹעֵס','הַמְּכַשֵּׁפָה הָאֲפֹרָה'];
+const MAPS=40,NB=BOSSES.length;
+const PETS=[{id:'shoko',img:'pet-shoko',n:'שׁוֹקוֹ'},{id:'p0',img:'pet-0',n:'מִיצִי'},{id:'p1',img:'pet-1',n:'שׁוּעָלִי'},{id:'p2',img:'pet-2',n:'פַּנְדִּי'},{id:'p3',img:'pet-3',n:'דְּרָקִי'},{id:'p4',img:'pet-4',n:'יַנְשׁוּפִי'},{id:'p5',img:'pet-5',n:'קֶשֶׁת'},
+ {id:'p6',img:'pet-6',n:'תְּמָנוּנִי'},{id:'p7',img:'pet-7',n:'קוֹפִיקוֹ'},{id:'p8',img:'pet-8',n:'תֻּכִּי'},{id:'p9',img:'pet-9',n:'דִּינִי'},{id:'p10',img:'pet-10',n:'כִּבְשׂוֹנִי'},{id:'p11',img:'pet-11',n:'אַרְנָבִי'},{id:'p12',img:'pet-12',n:'בּוֹטִי'},
+ {id:'p13',img:'pet-13',n:'חֲזַרְזִירוֹן'},{id:'p14',img:'pet-14',n:'דֻּבִּי'},{id:'p15',img:'pet-15',n:'פּוֹנִי'},{id:'p16',img:'pet-16',n:'פִּינְגִּי'},{id:'p17',img:'pet-17',n:'פַּרְפַּרִית'},{id:'p18',img:'pet-18',n:'פִּילוֹן'},{id:'p19',img:'pet-19',n:'צִפּוֹר הַקֶּשֶׁת'}];
 const GMAX={syl:7,build:5,root:4,spell:2};
 const GN={syl:'תּוֹפְסִים צְלִילִים',build:'בּוֹנִים מִלָּה',root:'מִשְׁפַּחַת הַשֹּׁרֶשׁ',spell:'אֵיזוֹ אוֹת?',boss:'קְרַב בּוֹס',place:'מִבְדַּק פְּתִיחָה'};
-const wIdx=n=>Math.max(0,Math.floor((n-1)/10));const WI=w=>Object.assign({},WORLDS[w%WORLDS.length],{b:BOSSES[w%6],bi:w%6});const W6=n=>WI(wIdx(n));
+const wIdx=n=>Math.max(0,Math.floor((n-1)/10));const WI=w=>Object.assign({},WORLDS[w%WORLDS.length],{b:BOSSES[w%NB],bi:w%NB});const W6=n=>WI(wIdx(n));
 const mapUrl=w=>'img/map-'+String(w%MAPS+1).padStart(2,'0')+'.webp';const mapHue=w=>Math.floor(w/MAPS)*70%360;
 
 /* ---------- קול: הקלטות ElevenLabs ---------- */
@@ -437,7 +446,7 @@ let MW=0;/* העולם שמוצג */
 const curW=()=>wIdx(Math.max(1,S.lvl));
 const HY=3.4;function heroHTML(x,y){return '<div id="hero" style="left:'+x+'%;top:'+(y-HY)+'%"><span class="h spr"></span><img class="pt" src="'+petImg()+'" alt=""></div>'}
 function nodeHTML(n,i){const c=S.lvl,cls=(c===0)?'lock':n<c?'done':n===c?'cur':'lock';let ex='',st='';const w=wIdx(n);
- if(n%10===0)ex='<img class="ex b" src="img/'+(n<c?'trophy':'boss-'+(w%6))+'.webp" alt="">';
+ if(n%10===0)ex='<img class="ex b" src="img/'+(n<c?'trophy':'boss-'+(w%NB))+'.webp" alt="">';
  else if(n%5===0)ex='<img class="ex" src="img/'+(n<c?'chest-open':'chest')+'.webp" alt="">';
  if(n<c&&c>0){const k=S.best[n]||1;st='<span class="st">'+[1,2,3].map(j=>'<img src="img/star.webp" class="'+(j<=k?'':'off')+'" alt="">').join('')+'</span>'}
  return '<button class="nd '+cls+'" data-n="'+n+'" style="left:'+STOPS[i][0]+'%;top:'+STOPS[i][1]+'%" aria-label="שלב '+n+'">'+ex+'<span class="num">'+n+'</span>'+st+'</button>'}
@@ -487,6 +496,14 @@ $('#gBack').onclick=()=>{stopAudio();if(fluT)cancelAnimationFrame(fluT);R=null;$
 $('#rBack').onclick=()=>{if(rd&&rd.tm)clearInterval(rd.tm);if($('#rw').dataset.v==='story')openRead();else{save();show('map')}};
 $('#pBack').onclick=()=>show('map');$('#wBack').onclick=()=>show('map');$('#ptBack').onclick=()=>show('map');
 
+/* ---------- קושי שעולה משלב לשלב ---------- */
+const DSTEP={syl:8,build:10,root:12,spell:20};
+const tierOf=n=>1+Math.floor((Math.max(1,n)-1)/10);
+const cnt=(base,n,max)=>Math.min(max,base+Math.floor((Math.max(1,n)-1)/10));
+const simOf=n=>Math.min(.8,.3+Math.max(1,n)*.008);
+function effLv(k,n){const fl=1+Math.floor((Math.max(1,n)-1)/DSTEP[k]);const last=(S.rounds||[]).filter(r=>r.g===k).slice(-1)[0];
+ const mercy=last&&last.a<50?1:0;return Math.max(1,Math.min(GMAX[k],Math.max(S.lv[k]||1,fl-mercy)))}
+let DN=1;
 /* ---------- בחירת סוג שלב ---------- */
 function typeFor(n){if(S.ltype[n])return S.ltype[n];let t;
  if(n%10===0)t='boss';else{const p=S.place[0]||{dec:50,root:50,spell:50};const w={syl:1+(100-p.dec)/40,build:1+(100-p.dec)/50,root:1+(100-p.root)/45,spell:1+(100-p.spell)/45};
@@ -505,7 +522,7 @@ function setBg(n){const w=wIdx(Math.max(1,n)),hu=mapHue(w);$('#game').style.back
 function begin(o){R=Object.assign({i:0,first:[],coins:0,combo:0,instr:{}},o);R.queue=R.items.map((it,ix)=>({...it,ix}));R.n=R.items.length;
  $('#gName').innerHTML='';const nm=document.createElement('span');nm.textContent=o.title;const sm=document.createElement('small');sm.textContent=o.sub||'';$('#gName').append(nm,sm);
  $('#lvC').textContent='0';$('#combo').classList.remove('on');setBg(o.lvl||1);
- if(o.boss){const wi=wIdx(o.lvl)%6;$('#bossArea').innerHTML='<div class="bossbox"><img id="bossImg" src="img/boss-'+wi+'.webp" alt=""><span class="bname">'+BOSSES[wi]+'</span><span class="hp"><i id="hpI" style="width:100%"></i></span></div>'}else $('#bossArea').innerHTML='';
+ if(o.boss){const wi=wIdx(o.lvl)%NB;$('#bossArea').innerHTML='<div class="bossbox"><img id="bossImg" src="img/boss-'+wi+'.webp" alt=""><span class="bname">'+BOSSES[wi]+'</span><span class="hp"><i id="hpI" style="width:100%"></i></span></div>'}else $('#bossArea').innerHTML='';
  show('game');if(o.boss){stage('<div class="end"><h2 style="font-size:40px">הַבּוֹס הִגִּיעַ!</h2><p style="font-size:22px">כָּל תְּשׁוּבָה נְכוֹנָה פּוֹגַעַת בּוֹ!</p></div>');busy=1;say(P('boss','הַבּוֹס הִגִּיעַ!'));setTimeout(next,2300)}else next()}
 function next(){if(!R)return;if(R.i>=R.queue.length)return endLevel();dots();busy=0;const it=R.queue[R.i];RENDER[it.type||R.k](it)}
 function instr(id,t){if(R.instr[id])return null;R.instr[id]=1;return P(id,t)}
@@ -515,7 +532,7 @@ function mark(ok,el){const it=R.queue[R.i];if(R.first[it.ix]!==undefined)return;
   if(m>1){$('#comboX').textContent='x'+m;const cb=$('#combo');cb.classList.remove('on');void cb.offsetWidth;cb.classList.add('on');if(R.combo===3||R.combo===5){beep('big');banner('קוֹמְבּוֹ! x'+m)}}}
  else{R.combo=0;$('#combo').classList.remove('on');if(!it.re)R.queue.push({...it,re:true})}
  dots()}
-function hit(el){if(!R||!R.boss)return;R.hits=(R.hits||0)+1;const need=Math.ceil(R.n*.6),left=Math.max(0,need-R.hits);
+function hit(el){if(!R||!R.boss)return;R.hits=(R.hits||0)+1;const need=Math.ceil(R.n*(R.hpr||.6)),left=Math.max(0,need-R.hits);
  const bi=$('#bossImg');if(!bi)return;projectile(el,bi,()=>{beep('hit');bi.classList.remove('hit');void bi.offsetWidth;bi.classList.add('hit');$('#hpI').style.width=(left/need*100)+'%'})}
 function laugh(){const bi=$('#bossImg');if(bi){bi.classList.remove('laugh');void bi.offsetWidth;bi.classList.add('laugh')}}
 function adv(ms){setTimeout(()=>{if(!R)return;R.i++;next()},ms)}
@@ -532,13 +549,13 @@ function confetti(n=60){const cs=['#FF5A4E','#FFB000','#3BE08F','#1F8FE5','#D94A
 
 /* ---------- 1. צירופים ---------- */
 function mk(c,v){if(c==='ו'&&(v==='o'||v==='u'))v='a';const m=pick(VW[v]);const s=v==='o'?c+'וֹ':v==='u'?c+'וּ':NF(c+m);return {c,v,s,key:SND[c]+v}}
-function fill(first,gen){const o=[first];let g=0;while(o.length<4&&g++<80){const x=gen();if(!o.some(p=>p.key===x.key))o.push(x)}return o}
-function sylItem(lv){const sp=SYL[Math.min(Math.max(lv,1),7)],V=[...sp.v];let t,opts;
- if(sp.p){const pr=pick(sp.p);t=mk(pick(pr),pick(V));const oc=pr[0]===t.c?pr[1]:pr[0];const b=mk(oc,t.v);opts=fill(t,()=>mk(pick(pr),pick(V)));if(b.key!==t.key&&!opts.some(p=>p.key===b.key))opts[opts.length-1]=b}
- else{const L=LET.slice(0,sp.n);t=mk(pick(L),pick(V));opts=fill(t,()=>{const c=(V.length>1&&Math.random()<.35)?t.c:pick(L);const v=Math.random()<.55?t.v:pick(V);return mk(c,v)})}
+function fill(first,gen,no){no=no||4;const o=[first];let g=0;while(o.length<no&&g++<120){const x=gen();if(!o.some(p=>p.key===x.key))o.push(x)}return o}
+function sylItem(lv){const sp=SYL[Math.min(Math.max(lv,1),7)],V=[...sp.v],no=DN>=31?6:4,sm=simOf(DN);let t,opts;
+ if(sp.p){const pr=pick(sp.p);t=mk(pick(pr),pick(V));const oc=pr[0]===t.c?pr[1]:pr[0];const b=mk(oc,t.v);opts=fill(t,()=>mk(pick(pr),pick(V)),no);if(b.key!==t.key&&!opts.some(p=>p.key===b.key))opts[opts.length-1]=b}
+ else{const L=LET.slice(0,sp.n);t=mk(pick(L),pick(V));opts=fill(t,()=>{const c=(V.length>1&&Math.random()<sm)?t.c:pick(L);const v=Math.random()<sm+.2?t.v:pick(V);return mk(c,v)},no)}
  return {type:'syl',t,opts:shuf(opts)}}
 function renderSyl(it){
- stage('<div class="q">'+spkH()+'<span>הַקְשֵׁב וּבְחַר</span></div><div class="opts">'+it.opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o.s+'</button>').join('')+'</div><div id="help"></div>'+palH(R.mode==='test'?'מָה שָׁמַעְתָּ?':''));
+ stage('<div class="q">'+spkH()+'<span>הַקְשֵׁב וּבְחַר</span></div><div class="opts'+(it.opts.length>4?' six':'')+'">'+it.opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o.s+'</button>').join('')+'</div><div id="help"></div>'+palH(R.mode==='test'?'מָה שָׁמַעְתָּ?':''));
  const sk=['s:'+it.t.key,it.t.s];const s=()=>say(sk);$('#spk').onclick=s;setTimeout(()=>{const i=instr('listen','הַקְשֵׁב וּבְחַר');i?say(i,sk):s()},250);
  let helped=false;
  $$('.opt').forEach(b=>b.onclick=()=>{if(busy)return;const o=it.opts[b.dataset.j],ok=o.key===it.t.key;
@@ -553,9 +570,9 @@ function renderSyl(it){
 }
 
 /* ---------- 2. בונים מילה ---------- */
-function makeBuild(lv){const f=lv===1?w=>w.t.length===2:lv===2?w=>w.t.length<=3&&!w.s:lv===3?w=>w.t.length===3&&!w.s:lv===4?w=>w.t.length>=3&&!w.s:()=>true;return shuf(WORDS.filter(f)).slice(0,6)}
+function makeBuild(lv){const f=lv===1?w=>w.t.length===2:lv===2?w=>w.t.length<=3&&!w.s:lv===3?w=>w.t.length===3&&!w.s:lv===4?w=>w.t.length>=3&&!w.s:()=>true;return shuf(WORDS.filter(f)).slice(0,cnt(6,DN,9))}
 function renderBuild(it){
- const dn=R.mode==='test'?0:R.lv>=4?2:R.lv>=3?1:0;
+ const dn=R.mode==='test'?0:Math.min(4,(R.lv>=4?2:R.lv>=3?1:0)+Math.floor((Math.max(1,R.lvl||1)-1)/15));
  const pool=shuf([...new Set(WORDS.flatMap(w=>w.t))].filter(x=>!it.t.includes(x)&&/[ִ-ֻ]|וֹ|וּ/.test(x)));
  const tiles=shuf([...it.t.map(t=>({t,ok:1})),...pool.slice(0,dn).map(t=>({t,ok:0}))]);let pos=0,miss=false;
  stage('<div class="pic">'+it.p+'</div><div class="q">'+spkH(1)+'<span>בְּנֵה אֶת הַמִּלָּה</span></div><div class="slots">'+it.t.map((_,k)=>'<span class="slot" id="s'+k+'"></span>').join('')+'</div><div class="tiles">'+tiles.map((o,j)=>'<button class="tile" data-j="'+j+'">'+o.t+'</button>').join('')+'</div>'+palH(''));
@@ -569,9 +586,9 @@ function renderBuild(it){
 
 /* ---------- 3. משפחת השורש ---------- */
 function makeRoot(lv){
- if(lv>=4)return shuf(ROOTS).slice(0,6).map(f=>({m:'x',r:f.r,w:pick(f.fam)}));
- const n=lv>=3?4:3;
- return shuf(ROOTS).slice(0,4).map(f=>({m:'g',r:f.r,fam:shuf(f.fam).slice(0,n),not:lv===1?shuf(WORDS.map(w=>w.w).filter(w=>!CL(w).some(c=>f.r.includes(B(c))))).slice(0,n):shuf(f.not).slice(0,n)}))}
+ if(lv>=4)return shuf(ROOTS).slice(0,cnt(6,DN,9)).map(f=>({m:'x',r:f.r,w:pick(f.fam)}));
+ const n=(lv>=3?4:3)+(DN>=25?1:0);
+ return shuf(ROOTS).slice(0,cnt(4,DN,6)).map(f=>({m:'g',r:f.r,fam:shuf(f.fam).slice(0,n),not:lv===1?shuf(WORDS.map(w=>w.w).filter(w=>!CL(w).some(c=>f.r.includes(B(c))))).slice(0,n):shuf(f.not).slice(0,n)}))}
 const roofH=r=>'<div class="house"><div class="roof" id="roof">'+[...r].map(c=>'<span>'+c+'</span>').join('')+'</div><div class="wall" id="wall"></div></div>';
 function renderRoot(it){
  if(it.m==='x')return renderRootX(it);
@@ -596,7 +613,7 @@ function renderRootX(it){
 }
 
 /* ---------- 4. איזו אות ---------- */
-function makeSpell(lv){return shuf(SPELL.filter(s=>lv>=2||s.d===1)).slice(0,8)}
+function makeSpell(lv){return shuf(SPELL.filter(s=>lv>=2||s.d===1)).slice(0,cnt(8,DN,11))}
 function renderSpell(it){
  const cl=CL(it.w),mi=cl.findIndex(c=>B(c)===it.t),last=mi===cl.length-1;
  let td=cl[mi][0];if(cl[mi].includes('ׁ'))td+='ׁ';if(cl[mi].includes('ׂ'))td+='ׂ';
@@ -628,18 +645,18 @@ function renderRootQ(it){
 }
 const RENDER={syl:renderSyl,build:renderBuild,root:renderRoot,spell:renderSpell,word:renderWord,rootq:renderRootQ};
 function rootqItem(){const f=pick(ROOTS),ok=pick(f.fam);return {type:'rootq',r:f.r,ok,opts:shuf([ok,...shuf(f.not).slice(0,2)])}}
-function makeBoss(){const it=[];for(let i=0;i<3;i++)it.push(sylItem(S.lv.syl));
- makeSpell(S.lv.spell).slice(0,2).forEach(s=>it.push({...s,type:'spell'}));
- makeBuild(Math.min(S.lv.build,3)).slice(0,2).forEach(w=>it.push({...w,type:'build'}));it.push(rootqItem());return shuf(it)}
-const MAKE={syl:lv=>Array.from({length:8},()=>sylItem(lv)),build:makeBuild,root:makeRoot,spell:makeSpell};
-function startLevel(n){const k=typeFor(n),boss=k==='boss';
- begin({k:boss?'boss':k,mode:'play',lvl:n,lv:S.lv[k]||Math.min(S.lv.build,3),boss,items:boss?makeBoss():MAKE[k](S.lv[k]),title:'שָׁלָב '+n,sub:boss?W6(n).b:GN[k]})}
+function makeBoss(n){const w=wIdx(n),it=[];for(let i=0;i<3+Math.min(3,Math.floor(w/3));i++)it.push(sylItem(effLv('syl',n)));
+ makeSpell(effLv('spell',n)).slice(0,2+Math.min(2,Math.floor(w/5))).forEach(s=>it.push({...s,type:'spell'}));
+ makeBuild(Math.min(effLv('build',n),4)).slice(0,2+Math.min(2,Math.floor(w/5))).forEach(w=>it.push({...w,type:'build'}));for(let i=0;i<1+Math.min(2,Math.floor(w/6));i++)it.push(rootqItem());return shuf(it)}
+const MAKE={syl:lv=>Array.from({length:cnt(8,DN,12)},()=>sylItem(lv)),build:makeBuild,root:makeRoot,spell:makeSpell};
+function startLevel(n){const k=typeFor(n),boss=k==='boss';DN=n;const lv=boss?Math.min(effLv('build',n),3):effLv(k,n);
+ begin({k:boss?'boss':k,mode:'play',lvl:n,lv,boss,hpr:boss?.6+Math.min(.25,wIdx(n)*.02):.6,items:boss?makeBoss(n):MAKE[k](lv),title:'שָׁלָב '+n,sub:(boss?W6(n).b:GN[k])+' · דַּרְגַּת קֹשִׁי '+tierOf(n)})}
 
 /* ---------- סיום שלב ---------- */
 function endLevel(){
  if(R.mode==='test')return placeDone();
  const n=R.n,ok=R.first.filter(x=>x===true).length,acc=ok/n,k=R.k,L=R.lvl,boss=R.boss;
- if(boss){const need=Math.ceil(n*.6);while((R.hits||0)<need)R.hits=(R.hits||0)+1;$('#hpI')&&($('#hpI').style.width='0%')}
+ if(boss){const need=Math.ceil(n*(R.hpr||.6));while((R.hits||0)<need)R.hits=(R.hits||0)+1;$('#hpI')&&($('#hpI').style.width='0%')}
  const stars=acc>=.9?3:acc>=.7?2:1,base=acc>=.6?10:5,sb=stars===3?5:0,mult=boss?2:1,total=(base+R.coins+sb)*mult;
  const got=award(total);
  S.best[L]=Math.max(S.best[L]||0,stars);
@@ -672,11 +689,11 @@ function startPlace(){
  show('game');setBg(1);$('#bossArea').innerHTML='';$('#gName').textContent='מִבְדַּק פְּתִיחָה';$('#dots').innerHTML='';$('#lvC').textContent=S.coins;
  stage('<div class="panel" style="text-align:center;justify-items:center"><img src="img/pet-shoko.webp" alt="" style="width:140px"><h2>שׁוֹקוֹ רוֹצֶה לְהַכִּיר אוֹתְךָ!</h2><p style="font-size:20px">זֶה לֹא מִבְחָן. פָּשׁוּט מְנַסִּים.</p><p class="pnote">לאבא: כ-5 דקות. הילד שומע ובוחר לבד, בלי עזרה ובלי רמזים, כדי שנדע מאיפה להתחיל. בסוף יש קריאה מהירה של 45 שניות איתכם.</p><button class="btn" id="pgo">מַתְחִילִים</button></div>');
  setTimeout(()=>say(P('pintro','שָׁלוֹם! אֲנִי שׁוֹקוֹ.')),300);
- $('#pgo').onclick=()=>{const it=[];[1,1,3,3,5,5,6,6].forEach(l=>it.push(sylItem(l)));
+ $('#pgo').onclick=()=>{DN=1;const it=[];[1,1,3,3,5,5,6,6].forEach(l=>it.push(sylItem(l)));
   shuf(WORDS).slice(0,5).forEach(w=>{let ds=shuf(WORDS.filter(x=>x!==w&&x.t.length===w.t.length)).slice(0,3);if(ds.length<3)ds=ds.concat(shuf(WORDS.filter(x=>x!==w&&!ds.includes(x))).slice(0,3-ds.length));it.push({type:'word',w,opts:shuf([w,...ds])})});
   for(const f of shuf(ROOTS).slice(0,4)){const ok=pick(f.fam);it.push({type:'rootq',r:f.r,ok,opts:shuf([ok,...shuf(f.not).slice(0,2)])})}
   shuf(SPELL).slice(0,5).forEach(s=>it.push({...s,type:'spell'}));
-  begin({k:'place',mode:'test',items:it,title:'מִבְדַּק פְּתִיחָה',sub:'',lvl:1})}}
+  DN=1;begin({k:'place',mode:'test',items:it,title:'מִבְדַּק פְּתִיחָה',sub:'',lvl:1})}}
 let placeRec=null;
 function placeDone(){
  const a={dec:[0,0],root:[0,0],spell:[0,0]},m={syl:'dec',word:'dec',rootq:'root',spell:'spell'};
